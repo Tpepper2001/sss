@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scholar Quest — WAEC & JAMB Practice</title>
+    <meta name="description" content="Practice 20,000+ WAEC and JAMB questions in Physics, Maths, English, Biology and Chemistry. STEM adventure — earn XP, badges and compete on the leaderboard." />
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#7C5CFC" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Scholar Quest" />
+    <!-- Open Graph / WhatsApp preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Scholar Quest — WAEC & JAMB Practice" />
+    <meta property="og:description" content="20,000+ questions. Earn XP, badges & compete. Free." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+      // Register service worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+      }
+      // Apply dark mode before paint to avoid flash
+      if (localStorage.getItem('scholarquest_settings_v1')) {
+        try {
+          const s = JSON.parse(localStorage.getItem('scholarquest_settings_v1'));
+          if (s.darkMode) document.documentElement.classList.add('dark');
+          if (s.fontSize) document.documentElement.classList.add('text-' + s.fontSize + '-app');
+        } catch {}
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sky-top:#EAF6FF; --sky-bottom:#DCEEFF;
+  --navy:#16213E; --navy-soft:#233156;
+  --violet:#7C5CFC; --violet-deep:#5E3FE0;
+  --gold:#FFB627; --gold-deep:#E89A0C;
+  --coral:#FF6B6B; --coral-deep:#E24C4C;
+  --mint:#06D6A0; --mint-deep:#04B285;
+  --paper:#FFFFFF;
+  --card-bg:#FFFFFF; --card-border:#EAF0FB;
+  --body-bg-top:#EAF6FF; --body-bg-bot:#DCEEFF;
+  --text-main:#16213E; --text-soft:#233156;
+  --input-border:#E1EAF8; --pill-bg:#F4F7FD;
+}
+
+.dark {
+  --body-bg-top:#0D1117; --body-bg-bot:#161B22;
+  --card-bg:#1C2333; --card-border:#30363D;
+  --text-main:#E6EDF3; --text-soft:#8B949E;
+  --input-border:#30363D; --pill-bg:#21262D;
+  --paper:#1C2333;
+  --navy:#E6EDF3; --navy-soft:#8B949E;
+}
+
+.text-sm-app { font-size: 14px; }
+.text-md-app { font-size: 16px; }
+.text-lg-app { font-size: 18px; }
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(180deg, var(--body-bg-top) 0%, var(--body-bg-bot) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.font-display { font-family: 'Baloo 2', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+.bg-orb { position: fixed; border-radius: 50%; filter: blur(40px); opacity: .2; pointer-events: none; z-index: 0; }
+.dark .bg-orb { opacity: .08; }
+
+@keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.floaty { animation: floaty 3.2s ease-in-out infinite; }
+
+@keyframes pop-in { 0%{opacity:0;transform:scale(.85) translateY(8px)} 100%{opacity:1;transform:scale(1) translateY(0)} }
+.pop-in { animation: pop-in .35s cubic-bezier(.2,1.4,.4,1) forwards; }
+
+@keyframes slide-in-right { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+.slide-in-right { animation: slide-in-right .28s ease forwards; }
+
+@keyframes slide-in-left { from{opacity:0;transform:translateX(-40px)} to{opacity:1;transform:translateX(0)} }
+.slide-in-left { animation: slide-in-left .28s ease forwards; }
+
+@keyframes shake { 10%,90%{transform:translateX(-1px)} 20%,80%{transform:translateX(2px)} 30%,50%,70%{transform:translateX(-4px)} 40%,60%{transform:translateX(4px)} }
+.shake { animation: shake .5s ease; }
+
+@keyframes confetti-fall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(140px) rotate(400deg);opacity:0} }
+.confetti-piece { position: absolute; top: 0; animation: confetti-fall 1.1s ease-in forwards; border-radius: 2px; }
+
+@keyframes fade-in { from{opacity:0} to{opacity:1} }
+.fade-in { animation: fade-in .25s ease forwards; }
+
+.card {
+  background: var(--card-bg);
+  border-color: var(--card-border);
+  color: var(--text-main);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.option-btn { transition: all .15s ease; border-width: 2.5px; }
+.option-btn:active { transform: scale(.98); }
+
+.path-dot { transition: transform .25s ease; }
+.path-dot:hover { transform: translateY(-4px) scale(1.04); }
+
+.skeleton { animation: skeleton-pulse 1.4s ease-in-out infinite; background: var(--pill-bg); border-radius: 8px; }
+@keyframes skeleton-pulse { 0%,100%{opacity:.4} 50%{opacity:.8} }
+
+.badge-locked { filter: grayscale(1) opacity(.35); }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #B9D4EE; border-radius: 3px; }
+
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+.dark .bg-white  { background: var(--card-bg) !important; }
+.dark .border-\[\#EAF0FB\] { border-color: var(--card-border) !important; }
+.dark .bg-\[\#F4F7FD\], .dark .bg-\[\#FAFBFF\], .dark .bg-\[\#F9FAFE\] { background: var(--pill-bg) !important; }
+.dark input { background: var(--pill-bg); color: var(--text-main); }
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .pop-in, .shake, .confetti-piece, .slide-in-right, .slide-in-left, .fade-in { animation: none !important; }
+}
